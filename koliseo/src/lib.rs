@@ -394,7 +394,15 @@ impl Koliseo {
         let ptr = if size == 0 {
             NonNull::<T>::dangling().as_ptr().cast::<c_void>()
         } else {
-            unsafe { koliseo_sys::kls_push_zero(self.ptr.as_ptr(), size, alignment, 1) }
+            unsafe {
+                koliseo_sys::kls_push_zero(
+                    self.ptr.as_ptr(),
+                    size,
+                    alignment,
+                    1,
+                    std::ptr::null_mut(),
+                )
+            }
         };
 
         let ptr = NonNull::new(ptr.cast::<T>()).ok_or(KoliseoAllocError)?;
@@ -469,7 +477,15 @@ impl Koliseo {
         let ptr = if size == 0 {
             NonNull::<T>::dangling().as_ptr().cast::<c_void>()
         } else {
-            unsafe { koliseo_sys::kls_push_zero(self.ptr.as_ptr(), size, alignment, i_len) }
+            unsafe {
+                koliseo_sys::kls_push_zero(
+                    self.ptr.as_ptr(),
+                    size,
+                    alignment,
+                    i_len,
+                    std::ptr::null_mut(),
+                )
+            }
         };
 
         let ptr = NonNull::new(ptr.cast::<T>()).ok_or(KoliseoAllocError)?;
@@ -618,6 +634,7 @@ impl Koliseo {
                 align_i,
                 old_count,
                 new_count,
+                std::ptr::null_mut(),
             )
         };
 
