@@ -667,6 +667,22 @@ impl Koliseo {
         // Return the new slice.
         unsafe { Ok(std::slice::from_raw_parts_mut(new_ptr.as_ptr(), new_len)) }
     }
+    /// Get current offet.
+    pub fn get_pos(&self) -> isize {
+        unsafe { koliseo_sys::kls_get_pos(self.ptr.as_ptr()) }
+    }
+    /// Get total buffer size.
+    pub fn get_size(&self) -> isize {
+        unsafe { koliseo_sys::kls_get_size(self.ptr.as_ptr()) }
+    }
+    /// Get available buffer size.
+    pub fn get_available(&self) -> isize {
+        unsafe { koliseo_sys::kls_get_available(self.ptr.as_ptr()) }
+    }
+    /// Get backing buffer alignment.
+    pub fn get_base_align(&self) -> isize {
+        unsafe { koliseo_sys::kls_get_base_align(self.ptr.as_ptr()) }
+    }
 }
 
 /// Ensures the C arena is destroyed even if a destructor panics.
